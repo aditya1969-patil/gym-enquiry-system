@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer  base {
+ !body {
+   !font-family: 'Plus Jakarta Sans', sans-serif;
+   !color:!text-slate-900;
+   !background-color: !bg-white;
+    !transition-colors:!duration-300;
+  }
+
+ !html[data-theme='dark'] {
+   !color:!text-slate-100;
+   !background-color:!bg-slate-950;
+  }
+
+ !button,
+ !input,
+ !textarea {
+   !border: !border-slate-200;
+    !border-radius: !rounded-md;
+    !transition-colors: !duration-300;
+  }
+
+ !button:hover,
+ !input:hover,
+  !textarea:hover {
+   !border-color: !orange-500;
+  }
+
+ !button:focus,
+ !input:focus,
+  !textarea:focus {
+    !outline:!none;
+   !box-shadow: !ring-2 !ring-offset-2 !ring-orange-500;
+  }
+
+ !a {
+    !color: !orange-500;
+    !text-decoration:!underline;
+  }
+
+ !a:hover {
+   !opacity: !opacity-80;
+  }
+
+ !::-webkit-scrollbar {
+   !width:!8px;
+  }
+
+ !::-webkit-scrollbar-track {
+   !background:!inherit;
+  }
+
+ !::-webkit-scrollbar-thumb {
+   !background: !orange-500;
+   !border-radius: !4px;
+  }
+}
