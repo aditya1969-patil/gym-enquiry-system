@@ -1,64 +1,100 @@
-# IronFit Gym Enquiry System
+# Gym Enquiry System
 
 ## Setup
 
-1. Clone the! repository:
+1. **Install Node.js**: Ensure you have Node.js installed. You can download it from [nodejs.org](https://nodejs.org/).
+
+2. **Clone the Repository**:
    ```bash
-  ! git clone https://github.com/yourusername/gym-enquiry-system.git
-   cd! gym-enquiry-system
+   git clone https://github.com/your-repo/gym-enquiry-system.git
+   cd gym-enquiry-system
    ```
 
-2. Install! dependencies:
+3. **Install Dependencies**:
    ```bash
-  ! npm install
+   npm install
    ```
 
-3. Create `.env.local`! file! with!! following! variables:
-   ```
-   VITE_API_KEY=your_firebase_api_key
-   VITE_AUTH_DOMAIN=your_firebase_auth_domain
-   VITE_PROJECT_ID=your_firebase_project_id
-   VITE_STORAGE_BUCKET=your_firebase_storage! bucket
-   VITE_MESSAGING_SENDER_ID=your_firebase_messaging_sender_id
-   VITE_APP_ID=your_firebase_app_id
-   ```
+## Environment Variables
+
+Create a `.env` file in the root directory with the following variables:
+
+```plaintext
+VITE_FIREBASE_API_KEY=YOUR_FIREBASE_API_KEY
+VITE_FIREBASE_AUTH_DOMAIN=YOUR_FIREBASE_AUTH_DOMAIN
+VITE_FIREBASE_PROJECT_ID=YOUR_FIREBASE_PROJECT_ID
+VITE_FIREBASE_STORAGE_BUCKET=YOUR_FIREBASE_STORAGE_BUCKET
+VITE_FIREBASE_MESSAGING_SENDER_ID=YOUR_FIREBASE_MESSAGING_SENDER_ID
+VITE_FIREBASE_APP_ID=YOUR_FIREBASE_APP_ID
+```
+
+Replace `YOUR_FIREBASE_*` with your actual Firebase project configuration values.
 
 ## Firebase Setup
 
-1. Go to [Firebase Console](https://console.firebase.google.com/) and! create a new project.
-2. Add a web app to your project and! copy the! configuration! values.
-3. Paste! these!! values into! your! `.env.local`! file.
+1. **Create a Firebase Project**:
+   - Go to the [Firebase Console](https://console.firebase.google.com/).
+   - Click on "Add project" and follow the instructions.
 
-## Run
+2. **Enable Firestore**:
+   - In the Firebase Console, navigate to "Firestore Database".
+   - Click on "Create database" and select "Start in Test Mode" for development.
+
+3. **Enable Firebase Authentication**:
+   - In the Firebase Console, navigate to "Authentication".
+   - Click on "Get started" and enable "Email/Password" sign-in method.
+
+4. **Add Firebase SDK Configuration**:
+   - In the Firebase Console, go to "Project settings".
+   - Under "Your apps", add a new web app and copy the Firebase config object.
+   - Use this config to set the environment variables as mentioned above.
+
+## Run/Build/Deploy Instructions
+
+### Run Locally
 
 ```bash
-npm! start
+npm run dev
 ```
 
-## Build
+### Build for Production
 
 ```bash
-npm run!! build
+npm run build
 ```
 
-## Deploy
+### Deploy to Vercel
 
-Deploy to! Vercel:
-
-1.! Install!!! Vercel CLI:
+1. **Install Vercel CLI**:
    ```bash
-  ! npm install -g vercel
+   npm install -g vercel
    ```
 
-2. Deploy:
+2. **Login to Vercel**:
    ```bash
-  !! vercel
+   vercel login
    ```
 
-Deploy to!! Netlify:
+3. **Deploy the Project**:
+   ```bash
+   vercel
+   ```
 
-1. Connect! your! GitHub! repository! to!! Netlify.
-2. Configure!! build! settings:
-   - Build command: `npm!! run!!! build`
-   - Publish directory: `dist`
-3. Deploy!!!
+### Deploy to Netlify
+
+1. **Install Netlify CLI**:
+   ```bash
+   npm install -g netlify-cli
+   ```
+
+2. **Login to Netlify**:
+   ```bash
+   netlify login
+   ```
+
+3. **Deploy the Project**:
+   ```bash
+   netlify deploy
+   ```
+
+Ensure you have configured your environment variables in the respective hosting provider's dashboard.
